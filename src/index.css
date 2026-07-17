@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #1a0b2e;
+  --color-bg-secondary: #2e0249;
+  --color-accent: #ff77a9;
+  --color-rose-gold: #b76e79;
+  --color-text-primary: #f8f9fa;
+  --color-text-secondary: #e2e8f0;
+  --color-text-muted: #c4b5c8;
+  --color-glass: rgba(255, 255, 255, 0.04);
+  --color-glass-border: rgba(255, 119, 169, 0.15);
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --spacing-section: clamp(4rem, 10vw, 7.5rem);
+  --spacing-container: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  /* Fixed navbar offset for in-page anchors / programmatic scroll */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-bg-primary text-text-primary font-body antialiased overflow-x-hidden;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% -10%, rgba(46, 2, 73, 0.7) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 40% at 90% 20%, rgba(255, 119, 169, 0.12) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 50% at 50% 100%, rgba(183, 110, 121, 0.1) 0%, transparent 55%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-accent/40 text-text-primary;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--color-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-glass-border);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.06),
+      0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 24px rgba(255, 119, 169, 0.45);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-8 py-4 font-semibold
+      bg-accent text-bg-primary transition-all duration-300
+      hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(255,119,169,0.45)]
+      active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-8 py-4 font-semibold
+      border border-accent/40 text-accent transition-all duration-300
+      hover:bg-accent/10 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(255,119,169,0.25)]
+      active:scale-[0.98];
+  }
+
+  .section-label {
+    @apply font-body text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-accent md:text-xs;
+  }
+
+  .section-heading {
+    @apply font-display font-bold tracking-tight text-text-primary;
+    font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .section-subtitle {
+    @apply text-base leading-relaxed text-text-muted md:text-lg;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl bg-bg-secondary/80 border border-glass-border px-4 py-3.5
+      text-text-primary placeholder:text-text-muted/50
+      transition-all duration-300
+      focus:border-accent/50 focus:ring-2 focus:ring-accent/30 focus:outline-none;
+  }
+}
+
+@layer utilities {
+  .mesh-orb {
+    @apply absolute rounded-full blur-3xl pointer-events-none;
+  }
+}

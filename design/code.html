@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Rose | Product Coordinator &amp; Full-Stack Developer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Lexend:wght@300;400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;family=Playfair+Display:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#702963",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-fixed-variant": "#70343e",
+                        "surface": "#131313",
+                        "on-secondary-container": "#500050",
+                        "error": "#ffb4ab",
+                        "on-primary": "#57124d",
+                        "primary-fixed-dim": "#fface8",
+                        "on-secondary-fixed": "#380038",
+                        "surface-container-low": "#1c1b1b",
+                        "on-surface": "#e5e2e1",
+                        "background": "#131313",
+                        "surface-variant": "#353534",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#ffd7f0",
+                        "inverse-primary": "#8e437e",
+                        "tertiary-fixed-dim": "#ffb2bc",
+                        "on-tertiary-container": "#ed9ca8",
+                        "on-primary-fixed": "#3a0033",
+                        "surface-bright": "#393939",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-container": "#fe00fe",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#ffabf3",
+                        "outline-variant": "#50434b",
+                        "secondary-fixed": "#ffd7f5",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary-fixed-variant": "#722b65",
+                        "on-error": "#690005",
+                        "primary": "#fface8",
+                        "tertiary-fixed": "#ffd9dd",
+                        "surface-container": "#201f1f",
+                        "tertiary-container": "#6e323d",
+                        "on-secondary-fixed-variant": "#810081",
+                        "on-background": "#e5e2e1",
+                        "surface-container-highest": "#353534",
+                        "on-primary-container": "#ee96d7",
+                        "on-tertiary-fixed": "#3a0915",
+                        "surface-dim": "#131313",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary": "#551e29",
+                        "secondary-fixed-dim": "#ffabf3",
+                        "outline": "#9d8c96",
+                        "on-secondary": "#5b005b",
+                        "tertiary": "#ffb2bc",
+                        "surface-tint": "#fface8",
+                        "on-surface-variant": "#d4c1cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-margin": "120px",
+                        "container-padding": "40px",
+                        "bento-gap": "24px",
+                        "glass-padding": "32px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Lexend"],
+                        "body-lg": ["Lexend"],
+                        "label-caps": ["Lexend"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            scroll-behavior: smooth;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 172, 232, 0.1);
+            box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.05);
+        }
+        .text-glow-primary {
+            text-shadow: 0 0 20px rgba(255, 172, 232, 0.4);
+        }
+        .mesh-bg {
+            background: radial-gradient(at 0% 0%, rgba(112, 41, 99, 0.3) 0, transparent 50%),
+                        radial-gradient(at 100% 100%, rgba(255, 0, 255, 0.2) 0, transparent 50%),
+                        radial-gradient(at 50% 50%, rgba(255, 171, 243, 0.1) 0, transparent 50%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md overflow-x-hidden">
+<!-- Background Mesh -->
+<div class="fixed inset-0 mesh-bg z-[-1]"></div>
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/10 backdrop-blur-xl border-b border-secondary/20 shadow-2xl">
+<div class="flex justify-between items-center px-container-padding py-6 max-w-7xl mx-auto">
+<div class="font-display-lg text-[28px] text-primary">Digital Rose</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant/80 font-medium hover:text-primary transition-colors duration-300" href="#about">About</a>
+<a class="text-on-surface-variant/80 font-medium hover:text-primary transition-colors duration-300" href="#journey">Journey</a>
+<a class="text-on-surface-variant/80 font-medium hover:text-primary transition-colors duration-300" href="#projects">Projects</a>
+<a class="text-on-surface-variant/80 font-medium hover:text-primary transition-colors duration-300" href="#skills">Skills</a>
+<a class="text-on-surface-variant/80 font-medium hover:text-primary transition-colors duration-300" href="#contact">Contact</a>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-bold hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary-container/20">
+                Download CV
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="min-h-screen flex items-center px-container-padding max-w-7xl mx-auto pt-24">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center w-full">
+<!-- Left Side -->
+<div class="space-y-8">
+<div class="inline-flex gap-2 flex-wrap">
+<span class="bg-primary-container/30 text-primary border border-primary/20 px-4 py-1 rounded-full text-label-caps">Product Coordinator</span>
+<span class="bg-secondary-container/20 text-secondary border border-secondary/20 px-4 py-1 rounded-full text-label-caps">Scrum Master</span>
+<span class="bg-tertiary-container/30 text-tertiary border border-tertiary/20 px-4 py-1 rounded-full text-label-caps">Full-Stack</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface leading-tight">
+                    Leading teams with <span class="text-primary text-glow-primary">Scrum logic</span>, designing experiences with an artist’s soul.
+                </h1>
+<div class="flex gap-6 pt-4">
+<button class="bg-primary hover:bg-secondary text-on-primary font-bold px-8 py-4 rounded-xl transition-all shadow-xl shadow-primary/20 flex items-center gap-2">
+                        Download Resume
+                        <span class="material-symbols-outlined">download</span>
+</button>
+<button class="border border-primary/40 hover:bg-primary/10 text-primary font-bold px-8 py-4 rounded-xl transition-all">
+                        Explore My Work
+                    </button>
+</div>
+</div>
+<!-- Right Side -->
+<div class="relative group">
+<div class="absolute -inset-4 bg-gradient-to-tr from-primary to-secondary opacity-20 blur-3xl rounded-full group-hover:opacity-40 transition-opacity"></div>
+<div class="relative w-full aspect-square bg-surface-container overflow-hidden" style="border-radius: 40% 60% 70% 30% / 40% 50% 60% 70%;">
+<img class="w-full h-full object-cover" data-alt="A professional high-fashion portrait of a tech-focused creative professional, captured in dramatic cinematic lighting with hints of magenta and purple rim lights. The style is modern and high-end, featuring a digital rose wireframe overlay that subtly weaves around the subject. The background is a deep charcoal with soft bokeh of light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuJayrHFNqM-YiuxP5_-37LM70gq3hE-zInQ7lltnWbIC6ci9spT3cN8917ckoaoBopFbeXdFO1Y-Oy3REDQ69mcgOzY1bDQfqypnCmhFwl7Mqn6ShpGskbX1sW4r__QRoK7wwlR9pjHPI0VILo3nKSg-_MlZHP6xbfPX8-iLkQVp-F1UV9DtweTGjhrH-Jdh2WLlpKmK7WeagSIhqumZflLfbfH-_blQBO1i3ixuMreNwiOvv2ozHEQ"/>
+</div>
+<!-- Overlapping Rose Icon -->
+<div class="absolute -bottom-10 -right-10 w-40 h-40 transform rotate-12 drop-shadow-2xl">
+
+</div>
+</div>
+</div>
+</header>
+<!-- About & Philosophy Bento Grid -->
+<section class="px-container-padding max-w-7xl mx-auto mt-section-margin" id="about">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-bento-gap auto-rows-[300px]">
+<!-- Box 1: Image -->
+<div class="md:col-span-8 glass-card rounded-3xl overflow-hidden relative group">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="A candid, high-resolution lifestyle photograph of a professional woman working in a high-tech studio environment filled with glass surfaces and multiple monitors. Soft daylight and purple ambient lights blend to create a sophisticated, high-focus atmosphere. She is holding a tablet with complex diagrams visible, looking thoughtfully off-camera." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLMzCTbc6RwZqyLbKL_AMVcd4fr2bAczBFus9WyJNhpXvJwTRfg2GpCG8Q1IGlSVIC_UxlFW0M6OdUGHz3YaTrX6CrPbdXxvI6hFRugbc9-TNInqoDRZAH9hlojS2XGwtN8wfFxpSWNfu4z5qfGWqLxHvGMj2ZnwMP36fwBYl9kHCCR--K6SKOHjk8wwscWauE14tJDvWoCCPxpozuDVRBfIAJyDC6NtfIMvIkUaVNHlDiwIflf4n-Tw"/>
+<div class="absolute bottom-0 left-0 p-10 bg-gradient-to-t from-background to-transparent w-full">
+<h3 class="font-headline-md text-primary">Strategic Visionary</h3>
+</div>
+</div>
+<!-- Box 2: Text -->
+<div class="md:col-span-4 glass-card rounded-3xl p-glass-padding flex flex-col justify-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-4">terminal</span>
+<h4 class="font-headline-md mb-4 text-on-surface">Tech &amp; Flow</h4>
+<p class="text-on-surface-variant">Bridging the gap between code and commerce. I specialize in synchronizing developer velocity with high-level product objectives through rigorous Agile methodologies.</p>
+</div>
+<!-- Box 3: Quote -->
+<div class="md:col-span-12 glass-card rounded-3xl p-12 flex flex-col items-center justify-center text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 opacity-10">
+<span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-5xl mb-6">format_quote</span>
+<blockquote class="font-display-lg text-headline-md md:text-display-lg max-w-4xl text-on-surface italic">
+                    "Efficiency is not just about moving fast; it's about moving the <span class="text-primary underline decoration-primary/30">right way</span>, every single sprint."
+                </blockquote>
+</div>
+</div>
+</section>
+<!-- Professional Journey: Impact Metrics -->
+<section class="px-container-padding max-w-7xl mx-auto mt-section-margin space-y-16" id="journey">
+<div class="text-center">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-4">Professional Journey</h2>
+<p class="text-on-surface-variant font-body-lg">Proven track record at high-scale financial entities like EDFAPAY.</p>
+</div>
+<div class="relative space-y-24">
+<!-- Journey Card 1 -->
+<div class="flex flex-col md:flex-row items-center gap-12">
+<div class="md:w-1/2 glass-card p-10 rounded-3xl relative z-10 -mr-0 md:-mr-12 hover:-translate-y-2 transition-transform">
+<div class="text-primary font-bold text-label-caps mb-4">2022 — PRESENT</div>
+<h3 class="font-headline-md text-on-surface mb-6">Lead Product Coordinator at EDFAPAY</h3>
+<ul class="space-y-4 text-on-surface-variant">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span>Engineered a scrum-based workflow resulting in <strong>40-50% efficiency boost</strong> across distributed teams.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span>Managed the lifecycle of <strong>600+ Jira tickets</strong> from discovery to production deployment.</span>
+</li>
+</ul>
+</div>
+<div class="md:w-1/2 h-64 md:h-[400px] rounded-3xl overflow-hidden glass-card">
+<img class="w-full h-full object-cover grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-500" data-alt="A clean, minimalist 3D render of data visualization charts and project management boards floating in a dark glass space. Glowing magenta bars and rose gold lines connect different data points, representing efficiency and organization. High-end fintech aesthetic with soft depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo8ufwMZFlkEtqLY3GAeQkY8LSccJyneSxx8xaU7Y85TqhhmOjtguQC7G0NWMPfvD4hFDXtzbcdK3S0eNrbcQHK6en3OsFNjS0jT1jTYZYM8h9JIBa2HVHKwx28hGZfxVO-ZAhotDayjH-NE-IyToUCKwQhabUfigA15JHa0LJA2yxhuFjXWJqgWuyjIwgHyrZWwOzuUCoxlnDuxzbzJ6ue8UHmV7Un_EOxBgSt06yjPgdanekUK1NGA"/>
+</div>
+</div>
+<!-- Journey Card 2 (Inverted) -->
+<div class="flex flex-col md:flex-row-reverse items-center gap-12">
+<div class="md:w-1/2 glass-card p-10 rounded-3xl relative z-10 -ml-0 md:-ml-12 hover:-translate-y-2 transition-transform">
+<div class="text-secondary font-bold text-label-caps mb-4">2020 — 2022</div>
+<h3 class="font-headline-md text-on-surface mb-6">Full-Stack Solution Architect</h3>
+<ul class="space-y-4 text-on-surface-variant">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">flash_on</span>
+<span>Delivered <strong>50+ specialized projects</strong> using React, Node.js, and Cloud infrastructures.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">flash_on</span>
+<span>Reduced server-side latency by 30% through optimized microservices architecture.</span>
+</li>
+</ul>
+</div>
+<div class="md:w-1/2 h-64 md:h-[400px] rounded-3xl overflow-hidden glass-card">
+<img class="w-full h-full object-cover grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-500" data-alt="Close-up of a high-end keyboard and glass desk reflecting complex lines of code. The lighting is dominated by a magenta glow from the hardware, highlighting the tactile quality of a professional developer's workspace. Abstract digital rose elements are projected onto the desk surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaz8ERHKQGFB_VGA0U32v8h46bZIK95FSXpcEYm3v__GugwUYuYCTQIU_atACA0lYd9Y3xBNyemZ6tx-jkhew60ofeBEKrjwkAiTjDQM_1Q0iAorv5jQj1-xqgZo4xXkoGSDR7pZnGfGbuce1nGBY5-zvA2k1FaucUdB2J95V7bGCBJ3KRPFgqtdlCvP2iYp__xoNPd7Hcc1ksxfBuYnQuQtv4GU1HYSDQWidXBmbPjqmyLrPiY4PP2A"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Projects -->
+<section class="mt-section-margin" id="projects">
+<div class="px-container-padding max-w-7xl mx-auto mb-16">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg">Featured Work</h2>
+</div>
+<!-- Project 1: Waizer -->
+<div class="w-full bg-surface-container-low py-24 mb-12">
+<div class="max-w-7xl mx-auto px-container-padding flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-3/5 group">
+<div class="glass-card rounded-2xl overflow-hidden shadow-2xl relative">
+<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000" data-alt="A premium 3D laptop mockup showing the interface of 'Waizer', a sophisticated wealth management platform. The UI features dark mode with elegant rose gold accents and clean sans-serif typography. Floating in a dark minimalist environment with soft purple lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCD-avVTDYxu8wmOL9HuYyp2YowYgiAmWIQP-grKuSAQZahGTrZYXjf6_c24KkXsm4BTnfmYWT-FhoO9ueHkl_EIPD4if3yT5tZ9pI-0GmaTzRpcN0xSyB3IFI9fKnTeVJ1JlHJ6HEvdA0_SAcO1VlII3s76xg8vf1G7MaWvS5LIDqgKihLv2mOb720p0IiD4OlgaxdcXpoEdqteqbHKTmL_dYqU6ZLSFNYGH8NT4jl95kH9NDkQt5kw"/>
+</div>
+</div>
+<div class="w-full md:w-2/5 space-y-6">
+<div class="text-primary font-bold tracking-widest text-sm">FINTECH SOLUTION</div>
+<h3 class="text-[48px] font-display-lg leading-none">Waizer Wealth</h3>
+<p class="text-on-surface-variant text-body-lg">A comprehensive full-stack ecosystem designed for high-net-worth individual portfolio tracking. Implemented secure API gateways and real-time data sync.</p>
+<div class="flex gap-4">
+<span class="px-3 py-1 bg-surface-variant rounded-md text-sm">React</span>
+<span class="px-3 py-1 bg-surface-variant rounded-md text-sm">Node.js</span>
+<span class="px-3 py-1 bg-surface-variant rounded-md text-sm">PostgreSQL</span>
+</div>
+<a class="inline-flex items-center gap-2 text-primary hover:gap-4 transition-all" href="#">
+                        View Project Detail <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Project 2: Liftly -->
+<div class="w-full py-24">
+<div class="max-w-7xl mx-auto px-container-padding flex flex-col md:flex-row-reverse items-center gap-16">
+<div class="w-full md:w-3/5 group flex justify-center">
+<div class="w-[300px] h-[600px] glass-card rounded-[3rem] p-4 border-[8px] border-surface-variant shadow-2xl relative">
+<img class="w-full h-full object-cover rounded-[2rem]" data-alt="A high-fidelity mobile app mockup of 'Liftly', a fitness and lifestyle tracking application. The screen shows a vibrant user dashboard with activity rings in magenta and purple. Set against a dark studio background with artistic blur." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiviAqIzyRMIFa-37JsRhqh8wicJcYbhUcO8czuaAyoAyqAtRaCwI1oniqiqgmCOm-ROH6VMVwz0vDjkMS8Nq0u-c-ab18q02VOnKlbEDLfzIcII0hUsaR1Fg6gaFfRwfJZLaMvMafSNm2PuMgWC4_IbVQHSJcqtl9sZxPLX_gYQr_m51tmXpAqHN6px9x61bCvBJjr8KQQKBK10UIXPjaQ0BSSVTULi-UoWFvM-QR4FxYJo9mxEqJ9Q"/>
+</div>
+</div>
+<div class="w-full md:w-2/5 space-y-6">
+<div class="text-secondary font-bold tracking-widest text-sm">MOBILE EXPERIENCE</div>
+<h3 class="text-[48px] font-display-lg leading-none">Liftly Fitness</h3>
+<p class="text-on-surface-variant text-body-lg">Designing and coordinating the launch of a lifestyle habit tracker. Focused on gamified UX patterns and social engagement metrics.</p>
+<div class="flex gap-4">
+<span class="px-3 py-1 bg-surface-variant rounded-md text-sm">React Native</span>
+<span class="px-3 py-1 bg-surface-variant rounded-md text-sm">Firebase</span>
+<span class="px-3 py-1 bg-surface-variant rounded-md text-sm">Agile Management</span>
+</div>
+<a class="inline-flex items-center gap-2 text-secondary hover:gap-4 transition-all" href="#">
+                        Explore Case Study <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Bento Grid -->
+<section class="px-container-padding max-w-7xl mx-auto mt-section-margin" id="skills">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-center mb-16">Technical Mastery</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-bento-gap">
+<!-- Agile Management -->
+<div class="glass-card p-10 rounded-[40px] border-t-2 border-primary/20 space-y-8 hover:shadow-primary/10 transition-all">
+<div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<div>
+<h4 class="font-headline-md mb-6">Agile &amp; Leadership</h4>
+<ul class="space-y-4">
+<li class="flex items-center justify-between">
+<span class="text-on-surface-variant">Scrum/Kanban</span>
+<span class="bg-primary/20 text-primary px-3 py-1 rounded text-xs">Expert</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-on-surface-variant">Jira &amp; Confluence</span>
+<span class="bg-primary/20 text-primary px-3 py-1 rounded text-xs">Expert</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="text-on-surface-variant">Team Velocity Ops</span>
+<span class="bg-primary/20 text-primary px-3 py-1 rounded text-xs">Advanced</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Development -->
+<div class="glass-card p-10 rounded-[40px] border-t-2 border-secondary/20 space-y-8 hover:shadow-secondary/10 transition-all">
+<div class="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings: 'FILL' 1;">code</span>
+</div>
+<div>
+<h4 class="font-headline-md mb-6">Stack &amp; Systems</h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex items-center gap-2 p-3 bg-surface-variant/30 rounded-xl">
+<span class="text-secondary text-xs font-bold">React</span>
+</div>
+<div class="flex items-center gap-2 p-3 bg-surface-variant/30 rounded-xl">
+<span class="text-secondary text-xs font-bold">Node.js</span>
+</div>
+<div class="flex items-center gap-2 p-3 bg-surface-variant/30 rounded-xl">
+<span class="text-secondary text-xs font-bold">TypeScript</span>
+</div>
+<div class="flex items-center gap-2 p-3 bg-surface-variant/30 rounded-xl">
+<span class="text-secondary text-xs font-bold">AWS</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Management -->
+<div class="glass-card p-10 rounded-[40px] border-t-2 border-tertiary/20 space-y-8 hover:shadow-tertiary/10 transition-all">
+<div class="w-16 h-16 bg-tertiary/10 rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-4xl" style="font-variation-settings: 'FILL' 1;">strategy</span>
+</div>
+<div>
+<h4 class="font-headline-md mb-6">Product Discovery</h4>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary text-sm">arrow_forward</span>
+                            User Persona Mapping
+                        </li>
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary text-sm">arrow_forward</span>
+                            Stakeholder Alignment
+                        </li>
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary text-sm">arrow_forward</span>
+                            MVP Scoping
+                        </li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact & Footer -->
+<section class="mt-section-margin relative overflow-hidden" id="contact">
+<!-- Footer Mesh -->
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/20 to-transparent pointer-events-none"></div>
+
+<div class="px-container-padding max-w-7xl mx-auto py-24 relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-24">
+<div>
+<h2 class="font-display-lg text-display-lg mb-8">Let's build the next big thing.</h2>
+<p class="text-body-lg text-on-surface-variant mb-12">Whether you're looking for a Scrum leader or a full-stack executioner, my door is always open.</p>
+<div class="space-y-6">
+<div class="flex items-center gap-6 group">
+<div class="w-12 h-12 glass-card rounded-full flex items-center justify-center group-hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-primary">mail</span>
+</div>
+<span class="font-body-lg">hello@digitalrose.dev</span>
+</div>
+<div class="flex items-center gap-6 group">
+<div class="w-12 h-12 glass-card rounded-full flex items-center justify-center group-hover:bg-secondary/20 transition-all">
+<span class="material-symbols-outlined text-secondary">link</span>
+</div>
+<span class="font-body-lg">linkedin.com/in/digitalrose</span>
+</div>
+</div>
+</div>
+<div class="glass-card p-10 rounded-[2rem]">
+<form class="space-y-6">
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-label-caps text-on-surface-variant">Full Name</label>
+<input class="w-full bg-surface-container border-none rounded-xl focus:ring-2 focus:ring-primary transition-all p-4 text-on-surface" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-label-caps text-on-surface-variant">Email</label>
+<input class="w-full bg-surface-container border-none rounded-xl focus:ring-2 focus:ring-primary transition-all p-4 text-on-surface" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-caps text-on-surface-variant">Project Inquiry</label>
+<textarea class="w-full bg-surface-container border-none rounded-xl focus:ring-2 focus:ring-primary transition-all p-4 text-on-surface" rows="4"></textarea>
+</div>
+<button class="w-full bg-gradient-to-r from-primary-container to-secondary-container py-4 rounded-xl font-bold hover:opacity-90 transition-opacity" type="submit">
+                            Send Message
+                        </button>
+</form>
+</div>
+</div>
+</div>
+<!-- Shared Component Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-padding py-glass-padding max-w-7xl mx-auto">
+<div class="font-display-lg text-primary mb-6 md:mb-0">Digital Rose</div>
+<div class="text-secondary dark:text-secondary font-body-md text-center md:text-left mb-6 md:mb-0">
+                    © 2024 Digital Rose Portfolio. Precise Growth, Elegant Logic.
+                </div>
+<div class="flex gap-8">
+<a class="text-on-surface-variant hover:text-secondary-container transition-all" href="#">Privacy</a>
+<a class="text-on-surface-variant hover:text-secondary-container transition-all" href="#">Terms</a>
+<div class="group relative cursor-help">
+<span class="text-on-surface-variant hover:text-secondary-container transition-all">Easter Egg</span>
+<!-- Hidden Rose -->
+<div class="absolute bottom-full right-0 mb-4 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+<span class="material-symbols-outlined text-primary text-4xl animate-bounce">local_florist</span>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</section>
+<!-- Custom Cursor Effect -->
+<div class="fixed top-0 left-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none z-[0] -translate-x-1/2 -translate-y-1/2" id="cursor-glow"></div>
+<script>
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.getElementById('cursor-glow');
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        // Simple smooth scroll highlighting logic for the nav
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.getAttribute('id');
+                const navLink = document.querySelector(`nav a[href="#${id}"]`);
+                if (entry.isIntersecting && navLink) {
+                    document.querySelectorAll('nav a').forEach(a => {
+                        a.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'pb-1');
+                        a.classList.add('text-on-surface-variant/80', 'font-medium');
+                    });
+                    navLink.classList.remove('text-on-surface-variant/80', 'font-medium');
+                    navLink.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'pb-1');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section[id]').forEach((section) => {
+            observer.observe(section);
+        });
+    </script>
+</body></html>
