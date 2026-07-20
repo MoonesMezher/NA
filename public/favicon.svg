@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Nagham">
+  <!-- Tab-fit mark: stylized neon-pink N only (from NaghamLogo geometry) -->
+  <rect width="48" height="48" fill="#1A0B2E"/>
+  <defs>
+    <linearGradient id="faviconNDepth" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF2D95"/>
+      <stop offset="0.45" stop-color="#FF2D95"/>
+      <stop offset="0.55" stop-color="#C4186E"/>
+      <stop offset="1" stop-color="#FF2D95"/>
+    </linearGradient>
+  </defs>
+  <!-- Fold / depth under diagonal -->
+  <path d="M14 10 L34 38" stroke="#0D0618" stroke-width="9" stroke-linecap="round" opacity="0.55"/>
+  <path d="M34 10 V38" stroke="#0D0618" stroke-width="9" stroke-linecap="round" opacity="0.35"/>
+  <!-- Stylized N -->
+  <path d="M14 10 V38" stroke="#FF2D95" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M14 10 L34 38" stroke="url(#faviconNDepth)" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M34 10 V38" stroke="#FF2D95" stroke-width="7.5" stroke-linecap="round"/>
+  <!-- Soft highlight on left upright -->
+  <path d="M14 10 V26" stroke="#FF5AAD" stroke-width="7.5" stroke-linecap="round" opacity="0.35"/>
+</svg>

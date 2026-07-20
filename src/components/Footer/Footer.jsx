@@ -38,7 +38,7 @@ export default function Footer() {
         </a>
 
         <p className="text-center text-sm text-text-muted md:text-base">
-          © {year} Nagham Al Amatori. Precise Growth, Elegant Logic.
+          © {year} Nagham Al Amatori. Product Coordinator · Scrum Master · Full-Stack.
         </p>
 
         <nav aria-label="Social links" className="flex items-center gap-4">

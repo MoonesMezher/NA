@@ -1,32 +1,76 @@
-import { Users, Code2, Compass, ArrowRight, Cpu } from 'lucide-react'
+import { Users, Code2, ShoppingBag, MessageSquare, Cpu } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import SectionHeading from '../SectionHeading'
 
 const SKILL_CARDS = [
   {
-    title: 'Agile & Leadership',
+    title: 'Product & Agile',
     Icon: Users,
     accent: 'accent',
-    items: [
-      { label: 'Scrum/Kanban', level: 'Expert' },
-      { label: 'Jira & Confluence', level: 'Expert' },
-      { label: 'Team Velocity Ops', level: 'Advanced' },
+    list: [
+      'Scrum',
+      'Sprint Planning',
+      'Backlog Grooming',
+      'Roadmap Planning',
+      'Stakeholder Reporting',
+      'QA Testing',
+      'User Story Writing',
+      'Cross-functional Team Coordination',
     ],
-    type: 'levels',
+    type: 'list',
+  },
+  {
+    title: 'E-Commerce & Marketplaces',
+    Icon: ShoppingBag,
+    accent: 'rose-gold',
+    list: [
+      'Consumer product flows',
+      'Catalog & listing management',
+      'Partner onboarding',
+      'Payment & checkout flows',
+      'MENA markets (KSA, UAE, EG, LB, TN, NG)',
+    ],
+    type: 'list',
   },
   {
     title: 'Stack & Systems',
     Icon: Code2,
-    accent: 'rose-gold',
-    tags: ['React', 'Next.js', 'Node.js', 'TypeScript', 'GraphQL', 'AWS', 'Docker', 'Git'],
-    type: 'tags',
+    accent: 'accent',
+    groups: [
+      {
+        label: 'Frontend',
+        tags: ['React', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Flutter'],
+      },
+      {
+        label: 'Backend',
+        tags: ['Node.js', 'Express.js', 'REST API Design', 'Authentication', 'Swagger'],
+      },
+      {
+        label: 'Data',
+        tags: ['MongoDB', 'SQL', 'Database Modeling', 'System Architecture', 'Python', 'Data Scraping'],
+      },
+      {
+        label: 'Tools',
+        tags: ['Jira', 'Figma', 'Postman', 'Swagger', 'GitHub', 'Bitbucket'],
+      },
+    ],
+    type: 'groups',
   },
   {
-    title: 'Product Discovery',
-    Icon: Compass,
-    accent: 'accent',
-    list: ['User Persona Mapping', 'Stakeholder Alignment', 'MVP Scoping'],
+    title: 'Soft Skills & Languages',
+    Icon: MessageSquare,
+    accent: 'rose-gold',
+    list: [
+      'Cross-functional Leadership',
+      'Stakeholder Communication',
+      'Technical-to-Business Translation',
+      'Remote Collaboration',
+      'Attention to Detail',
+      'Adaptability',
+      'Arabic (Native)',
+      'English (Professional)',
+    ],
     type: 'list',
   },
 ]
@@ -50,14 +94,14 @@ export default function Skills() {
           id="skills-heading"
           icon={Cpu}
           label="Skills"
-          title="Technical Mastery"
-          subtitle="Leadership systems, modern stack fluency, and product discovery."
+          title="Capabilities"
+          subtitle="Product coordination, marketplace delivery, and full-stack systems."
           align="center"
         />
       </motion.div>
 
       <motion.div
-        className="grid grid-cols-1 gap-6 md:grid-cols-3"
+        className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-5"
         variants={staggerFast}
         initial="hidden"
         whileInView="visible"
@@ -67,61 +111,79 @@ export default function Skills() {
           <motion.article
             key={card.title}
             variants={fadeUp}
-            className={`glass-card space-y-8 rounded-[2rem] border-t-2 p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(255,119,169,0.12)] md:p-10 ${
-              card.accent === 'rose-gold' ? 'border-t-rose-gold/30' : 'border-t-accent/25'
+            className={`glass-card group relative flex h-full flex-col overflow-hidden rounded-2xl border-t-2 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_36px_rgba(255,119,169,0.1)] md:p-7 ${
+              card.accent === 'rose-gold' ? 'border-t-rose-gold/35' : 'border-t-accent/30'
             }`}
           >
             <div
-              className={`flex size-16 items-center justify-center rounded-2xl ${
-                card.accent === 'rose-gold' ? 'bg-rose-gold/15' : 'bg-accent/15'
+              className={`pointer-events-none absolute -right-10 -top-10 size-36 rounded-full opacity-50 blur-3xl transition-opacity duration-300 group-hover:opacity-80 ${
+                card.accent === 'rose-gold' ? 'bg-rose-gold/10' : 'bg-accent/10'
               }`}
-            >
-              <card.Icon
-                className={`size-8 ${
-                  card.accent === 'rose-gold' ? 'text-rose-gold' : 'text-accent'
+              aria-hidden
+            />
+
+            <div className="relative mb-5 flex items-center gap-3.5">
+              <div
+                className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${
+                  card.accent === 'rose-gold' ? 'bg-rose-gold/15' : 'bg-accent/15'
                 }`}
-                aria-hidden
-              />
+              >
+                <card.Icon
+                  className={`size-5 ${
+                    card.accent === 'rose-gold' ? 'text-rose-gold' : 'text-accent'
+                  }`}
+                  aria-hidden
+                />
+              </div>
+              <h3 className="font-display text-xl font-semibold tracking-tight text-text-primary md:text-[1.35rem]">
+                {card.title}
+              </h3>
             </div>
 
-            <div>
-              <h3 className="font-display mb-6 text-2xl font-semibold">{card.title}</h3>
-
-              {card.type === 'levels' && (
-                <ul className="space-y-4">
-                  {card.items.map((item) => (
-                    <li key={item.label} className="flex items-center justify-between gap-3">
-                      <span className="text-text-muted">{item.label}</span>
-                      <span className="rounded bg-accent/20 px-3 py-1 text-xs font-semibold text-accent">
-                        {item.level}
-                      </span>
+            <div className="relative flex-1">
+              {card.type === 'list' && (
+                <ul className="grid grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-2">
+                  {card.list.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm leading-snug text-text-muted"
+                    >
+                      <span
+                        className={`mt-1.5 size-1.5 shrink-0 rounded-full ${
+                          card.accent === 'rose-gold' ? 'bg-rose-gold/80' : 'bg-accent/80'
+                        }`}
+                        aria-hidden
+                      />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               )}
 
-              {card.type === 'tags' && (
-                <div className="grid grid-cols-2 gap-3">
-                  {card.tags.map((tag) => (
-                    <div
-                      key={tag}
-                      className="rounded-xl bg-bg-secondary/60 px-3 py-3 text-center text-xs font-bold text-rose-gold"
-                    >
-                      {tag}
+              {card.type === 'groups' && (
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-4">
+                  {card.groups.map((group) => (
+                    <div key={group.label} className="min-w-0">
+                      <p
+                        className={`section-label mb-2.5 ${
+                          card.accent === 'rose-gold' ? 'text-rose-gold' : 'text-accent'
+                        }`}
+                      >
+                        {group.label}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {group.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md border border-white/5 bg-bg-secondary/50 px-2.5 py-1 text-xs font-medium leading-snug text-text-secondary"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   ))}
                 </div>
-              )}
-
-              {card.type === 'list' && (
-                <ul className="space-y-4">
-                  {card.list.map((item) => (
-                    <li key={item} className="flex items-center gap-3 text-text-muted">
-                      <ArrowRight className="size-4 shrink-0 text-accent" aria-hidden />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
               )}
             </div>
           </motion.article>

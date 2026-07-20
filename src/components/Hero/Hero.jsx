@@ -44,17 +44,17 @@ export default function Hero() {
             variants={fadeUp}
             className="font-display text-[clamp(2.25rem,5.5vw,4rem)] font-bold leading-[1.15] tracking-tight text-text-primary"
           >
-            Leading teams with{' '}
-            <span className="text-accent text-glow">Scrum logic</span>, designing experiences with
-            an <span className="text-accent text-glow">artist&apos;s soul</span>.
+            Coordinating{' '}
+            <span className="text-accent text-glow">marketplace delivery</span> with Scrum
+            discipline and full-stack craft.
           </motion.h1>
 
           <motion.p
             variants={fadeUp}
             className="max-w-lg text-[clamp(1rem,2vw,1.125rem)] leading-relaxed text-text-muted"
           >
-            Product Coordinator & Full-Stack Developer crafting precise growth and elegant logic
-            across fintech and digital products.
+            Product Coordinator & Scrum Master with hands-on full-stack expertise — driving Agile
+            delivery and measurable efficiency gains across consumer marketplace environments.
           </motion.p>
 
           <motion.div variants={fadeUp} className="flex flex-wrap gap-4 pt-2">

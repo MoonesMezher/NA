@@ -25,8 +25,8 @@ export default function About() {
           id="about-heading"
           icon={Sparkles}
           label="About"
-          title="Strategic Visionary"
-          subtitle="Bridging product strategy, Agile leadership, and full-stack craft."
+          title="Product Coordination & Delivery"
+          subtitle="Consumer marketplaces, Agile leadership, and full-stack execution across MENA."
         />
       </motion.div>
 
@@ -43,7 +43,7 @@ export default function About() {
         >
           <img
             src={ABOUT_IMG}
-            alt="Collaborative tech studio with professionals reviewing product strategy"
+            alt="Collaborative team reviewing product delivery and marketplace workflows"
             className="h-full min-h-[260px] w-full object-cover opacity-55 transition-transform duration-700 group-hover:scale-105"
             loading="lazy"
             width={1200}
@@ -51,7 +51,7 @@ export default function About() {
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg-primary via-bg-primary/70 to-transparent p-8 md:p-10">
             <p className="font-display text-xl font-semibold text-accent md:text-2xl">
-              Product coordination with an artist&apos;s eye for detail
+              Translating business requirements into actionable product flows
             </p>
           </div>
         </motion.article>
@@ -62,11 +62,12 @@ export default function About() {
         >
           <Terminal className="mb-4 size-10 text-accent" aria-hidden />
           <h3 className="font-display mb-4 text-2xl font-semibold text-text-primary">
-            Tech &amp; Flow
+            Focus
           </h3>
           <p className="leading-relaxed text-text-muted">
-            Bridging the gap between code and commerce. I specialize in synchronizing developer
-            velocity with high-level product objectives through rigorous Agile methodologies.
+            Aligning engineering and design teams, driving measurable efficiency in fast-paced
+            digital marketplace ecosystems, with deep familiarity across Saudi Arabia, UAE, and
+            Egypt. Native Arabic speaker with professional English fluency.
           </p>
         </motion.article>
 

@@ -8,34 +8,44 @@ const PROJECTS = [
   {
     id: 'waizer',
     index: '01',
-    eyebrow: 'Fintech Solution',
-    title: 'Waizer Wealth',
+    eyebrow: 'AI · Consumer Marketplace',
+    title: 'Waizer – AI Review Summarization',
     description:
-      'A comprehensive full-stack ecosystem designed for high-net-worth individual portfolio tracking. Implemented secure API gateways and real-time data sync.',
-    tags: ['React', 'Node.js', 'PostgreSQL', 'SaaS', 'Fintech'],
-    cta: 'View Project',
+      'Full consumer-facing product (web app, mobile app, and browser extension) that scrapes and summarizes Amazon product reviews using AI — directly applicable to consumer marketplace and e-commerce environments. Owned end-to-end product flow: system architecture, data pipeline, AI model integration, testing, and release; functioned simultaneously as PM, developer, and QA.',
+    cta: 'Discuss this work',
     href: '#contact',
     image:
       'https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=1200&q=80',
-    imageAlt: 'Laptop displaying a wealth management financial dashboard interface',
+    imageAlt: 'Product interface representing AI-powered review summarization',
     reverse: false,
-    phone: false,
   },
   {
     id: 'liftly',
     index: '02',
-    eyebrow: 'Mobile Experience',
-    title: 'Liftly Fitness',
+    eyebrow: 'E-Commerce · Marketplace',
+    title: 'Liftly – Sports & Fitness Platform',
     description:
-      'Designing and coordinating the launch of a lifestyle habit tracker. Focused on gamified UX patterns and social engagement metrics.',
-    tags: ['React Native', 'Firebase', 'Agile', 'Mobile App', 'Fitness'],
-    cta: 'Explore Case Study',
+      'Consumer marketplace with e-commerce functionality (nutrition, clothing, equipment), workout planning, and a full admin dashboard mirroring catalog, seller, and operations management flows found in large-scale digital marketplaces. Delivered end-to-end: product requirements, frontend, backend, database modeling, and admin tooling.',
+    cta: 'Discuss this work',
     href: '#contact',
     image:
-      'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Mobile fitness tracking application with activity charts',
+      'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Sports and fitness e-commerce product experience',
     reverse: true,
-    phone: true,
+  },
+  {
+    id: 'job-board',
+    index: '03',
+    eyebrow: 'Full-Stack Marketplace',
+    title: 'Job Board Platform',
+    description:
+      'Full-stack marketplace platform with SRS documentation, API design, backend development, and frontend integration — end-to-end product delivery from requirements to deployment.',
+    cta: 'Discuss this work',
+    href: '#contact',
+    image:
+      'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Laptop workspace representing a full-stack job board platform',
+    reverse: false,
   },
 ]
 
@@ -72,36 +82,6 @@ function TiltCard({ children, className }) {
 }
 
 function ProjectMedia({ project }) {
-  if (project.phone) {
-    return (
-      <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl bg-bg-secondary/60">
-        <div
-          className="mesh-orb size-40 bg-accent/25 left-1/4 top-1/3"
-          aria-hidden
-        />
-        <div
-          className="mesh-orb size-32 bg-rose-gold/20 right-1/4 bottom-1/4"
-          aria-hidden
-        />
-        <TiltCard className="relative z-10 w-[min(42%,180px)]">
-          <div className="rounded-[1.75rem] border border-glass-border bg-bg-primary/80 p-2 shadow-[0_0_40px_rgba(255,119,169,0.12)]">
-            <div className="mb-2 flex justify-center">
-              <span className="h-1 w-10 rounded-full bg-text-muted/30" aria-hidden />
-            </div>
-            <img
-              src={project.image}
-              alt={project.imageAlt}
-              className="aspect-[9/16] w-full rounded-[1.25rem] object-cover"
-              loading="lazy"
-              width={400}
-              height={700}
-            />
-          </div>
-        </TiltCard>
-      </div>
-    )
-  }
-
   return (
     <TiltCard className="group relative overflow-hidden rounded-2xl">
       <div className="absolute inset-0 z-10 bg-gradient-to-tr from-bg-primary/40 via-transparent to-accent/10 opacity-60 transition-opacity duration-500 group-hover:opacity-40" />
@@ -154,16 +134,6 @@ function ProjectCard({ project }) {
             {project.description}
           </p>
 
-          <ul className="flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
-            {project.tags.map((tag) => (
-              <li key={tag}>
-                <span className="inline-block rounded-lg border border-accent/15 bg-accent/[0.07] px-3 py-1.5 text-xs font-medium tracking-wide text-text-secondary transition-colors duration-300 group-hover/card:border-accent/25">
-                  {tag}
-                </span>
-              </li>
-            ))}
-          </ul>
-
           <a
             href={project.href}
             className="group/cta mt-1 inline-flex w-fit items-center gap-2 rounded-xl border border-accent/35 bg-accent/5 px-5 py-2.5 text-sm font-semibold text-accent transition-all duration-300 hover:border-accent/55 hover:bg-accent/12 hover:shadow-[0_0_24px_rgba(255,119,169,0.2)]"
@@ -200,7 +170,7 @@ export default function Projects() {
           icon={Layers}
           label="Projects"
           title="Featured Work"
-          subtitle="Selected product and engineering work across fintech and lifestyle."
+          subtitle="Selected products spanning AI review tooling, e-commerce marketplaces, and full-stack platforms."
         />
       </motion.div>
 

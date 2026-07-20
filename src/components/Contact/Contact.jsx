@@ -96,8 +96,8 @@ export default function Contact() {
             id="contact-heading"
             icon={Send}
             label="Contact"
-            title="Let's build the next big thing."
-            subtitle="I welcome professional inquiries and collaboration opportunities."
+            title="Let's connect."
+            subtitle="Open to product coordination, Scrum, and full-stack collaboration."
           />
         </motion.div>
 
