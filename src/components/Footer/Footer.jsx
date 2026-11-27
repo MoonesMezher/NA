@@ -1,74 +1,110 @@
-import { Mail } from 'lucide-react'
+import { Mail, Download } from 'lucide-react'
 import { motion } from 'framer-motion'
 import NaghamLogo from '../NaghamLogo'
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from '../../utils/links'
+import {
+  CONTACT_EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  CODEFORCES_URL,
+  CV_URL,
+  CV_FILENAME,
+} from '../../utils/links'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
-
-function LinkedInIcon({ className }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    </svg>
-  )
-}
-
-function GitHubIcon({ className }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-    </svg>
-  )
-}
+import { LinkedInIcon, GitHubIcon, CodeforcesIcon } from '../SocialIcons'
 
 export default function Footer() {
   const year = new Date().getFullYear()
   const { fadeIn, viewport } = useScrollAnimation()
 
   return (
-    <footer className="border-t border-accent/10 bg-bg-primary/80">
+    <footer className="border-t border-accent/15 bg-bg-primary/90 backdrop-blur-xl">
       <motion.div
-        className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-[var(--spacing-container)] py-10 md:flex-row"
+        className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-[var(--spacing-container)] py-12 md:flex-row"
         variants={fadeIn}
         initial="hidden"
         whileInView="visible"
         viewport={viewport}
       >
-        <a href="#top" className="transition-opacity hover:opacity-90">
-          <NaghamLogo size="sm" />
-        </a>
+        {/* Brand & Positioning */}
+        <div className="flex shrink-0 flex-col items-center md:items-start gap-2">
+          <a href="#top" className="transition-opacity hover:opacity-90 focus-visible:outline-accent">
+            <NaghamLogo size="sm" />
+          </a>
+          <p className="text-xs text-text-muted max-w-[240px] text-center md:text-left">
+            Product Management | AI Solutions | Data & Technology
+          </p>
+        </div>
 
-        <p className="text-center text-sm text-text-muted md:text-base">
-          © {year} Nagham Al Amatori. Product Coordinator · Scrum Master · Full-Stack.
-        </p>
-
-        <nav aria-label="Social links" className="flex items-center gap-4">
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg p-2 text-text-muted transition-colors hover:text-accent"
-            aria-label="LinkedIn"
-          >
-            <LinkedInIcon className="size-5" />
-          </a>
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg p-2 text-text-muted transition-colors hover:text-accent"
-            aria-label="GitHub"
-          >
-            <GitHubIcon className="size-5" />
-          </a>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="rounded-lg p-2 text-text-muted transition-colors hover:text-accent"
-            aria-label="Email"
-          >
-            <Mail className="size-5" aria-hidden />
-          </a>
+        {/* Quick Nav Anchors: Balanced 2-row grid on desktop */}
+        <nav
+          aria-label="Footer Navigation"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-2.5 text-center text-xs font-medium text-text-muted"
+        >
+          <a href="#about" className="hover:text-accent transition-colors whitespace-nowrap">About</a>
+          <a href="#experience" className="hover:text-accent transition-colors whitespace-nowrap">Experience</a>
+          <a href="#methodology" className="hover:text-accent transition-colors whitespace-nowrap">Methodology</a>
+          <a href="#projects" className="hover:text-accent transition-colors whitespace-nowrap">Projects</a>
+          <a href="#skills" className="hover:text-accent transition-colors whitespace-nowrap">Skills</a>
+          <a href="#achievements" className="hover:text-accent transition-colors whitespace-nowrap">Achievements</a>
+          <a href="#certificates" className="hover:text-accent transition-colors whitespace-nowrap">Certificates</a>
+          <a href="#contact" className="hover:text-accent transition-colors whitespace-nowrap">Contact</a>
         </nav>
+
+        {/* CV Download & Social Links */}
+        <div className="flex shrink-0 items-center gap-4">
+          <a
+            href={CV_URL}
+            download={CV_FILENAME}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-accent/30 bg-bg-secondary px-4 py-1.5 text-xs font-semibold text-accent hover:border-accent hover:bg-accent hover:text-bg-primary transition-all duration-300"
+          >
+            <Download className="size-3.5 shrink-0" />
+            Download CV
+          </a>
+
+          <div className="flex items-center gap-2">
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg p-2 text-text-muted transition-colors hover:text-accent"
+              aria-label="LinkedIn Profile"
+            >
+              <LinkedInIcon className="size-4" />
+            </a>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg p-2 text-text-muted transition-colors hover:text-accent"
+              aria-label="GitHub Profile"
+            >
+              <GitHubIcon className="size-4" />
+            </a>
+            <a
+              href={CODEFORCES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg p-2 text-text-muted transition-colors hover:text-accent"
+              aria-label="Codeforces Profile"
+            >
+              <CodeforcesIcon className="size-4" />
+            </a>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="rounded-lg p-2 text-text-muted transition-colors hover:text-accent"
+              aria-label="Email Nagham"
+            >
+              <Mail className="size-4" />
+            </a>
+          </div>
+        </div>
       </motion.div>
+
+      <div className="border-t border-white/5 py-4 text-center text-[0.75rem] text-text-muted/60">
+        © {year} Nagham Al Amatori. All rights reserved. Built with precision, elegance & performance.
+      </div>
     </footer>
   )
 }

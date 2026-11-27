@@ -2,8 +2,11 @@ import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
 import About from './components/About/About'
 import Journey from './components/Journey/Journey'
+import Methodology from './components/Methodology/Methodology'
 import Projects from './components/Projects/Projects'
 import Skills from './components/Skills/Skills'
+import Achievements from './components/Achievements/Achievements'
+import Certificates from './components/Certificates/Certificates'
 import Contact from './components/Contact/Contact'
 import Footer from './components/Footer/Footer'
 import EasterEgg from './components/EasterEgg/EasterEgg'
@@ -28,8 +31,11 @@ export default function App() {
         <Hero />
         <About />
         <Journey />
+        <Methodology />
         <Projects />
         <Skills />
+        <Achievements />
+        <Certificates />
         <Contact />
       </main>
       <Footer />

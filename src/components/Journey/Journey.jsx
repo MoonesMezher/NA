@@ -1,122 +1,88 @@
 import {
+  Briefcase,
+  Calendar,
+  MapPin,
   CheckCircle2,
-  Code2,
-  Route,
-  Server,
-  Smartphone,
+  Sparkles,
+  Zap,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import SectionHeading from '../SectionHeading'
 
-const JOURNEY = [
+const EXPERIENCES = [
   {
-    period: 'Sep 2025 — Present',
-    title: 'Product Coordinator & Scrum Master',
-    org: 'EDFAPAY — International Fintech (MENA)',
-    accent: 'accent',
-    Icon: CheckCircle2,
-    points: [
-      <>
-        Managed 3 Jira boards with <strong className="text-text-primary">600+</strong>,{' '}
-        <strong className="text-text-primary">1,000+</strong>, and{' '}
-        <strong className="text-text-primary">500+</strong> tickets; structured sprint cycles and
-        backlog grooming for two cross-functional teams of 10–15.
-      </>,
-      <>
-        Supported delivery of <strong className="text-text-primary">50+ concurrent international projects</strong>{' '}
-        across Saudi Arabia, UAE, Egypt, Lebanon, Tunisia, and Nigeria.
-      </>,
-      <>
-        Improved team delivery efficiency by approximately{' '}
-        <strong className="text-text-primary">40–50%</strong> through Agile process refinement;
-        translated requirements into user stories and prepared weekly executive reports.
-      </>,
+    id: 'edfapay',
+    featured: true,
+    company: 'EdfaPay International Fintech',
+    logo: '/assets/projects/edfapay-logo.png',
+    position: 'Product Coordinator & Scrum Master',
+    period: 'September 2025 – October 2026',
+    location: 'MENA (KSA, UAE, EG, LB, TN, NG)',
+    contributions: [
+      'Translated business and partner requirements into product flows, user stories, acceptance criteria, and roadmaps—reducing QA rework and implementation misunderstandings.',
+      'Coordinated 10–15 person cross-functional teams across frontend, backend, UI/UX, and QA; stepped in as acting PM for production-readiness sign-offs and team unblocking.',
+      'Tracked delivery across 50+ concurrent projects in 6 MENA/African markets via 3 Jira boards (2,100+ tickets), delivering weekly executive progress reports to leadership.',
     ],
   },
   {
-    period: 'Jul 2025 — Present',
-    title: 'Full-Stack Developer (Freelance)',
-    org: 'Mytrixa',
-    accent: 'rose-gold',
-    Icon: Code2,
-    points: [
-      <>
-        Develop and maintain full-stack features across multiple product milestones.
-      </>,
-      <>
-        Build with React, Node.js, and REST APIs across frontend and backend delivery.
-      </>,
-      <>
-        Collaborate remotely with product and design stakeholders.
-      </>,
-    ],
+    id: 'freelance-restaurant',
+    company: 'Independent Restaurant Client Project',
+    badge: 'Real-World Client',
+    logo: '/assets/projects/basis-logo.png',
+    position: 'Full-Stack Developer (Freelance)',
+    period: '2026',
+    location: 'Client Engagement (Basis)',
+    description:
+      'Architected and built an Arabic RTL restaurant operations and table ordering application with multi-section ticket routing and LAN thermal printer services.',
+    tags: ['Expo / React Native', 'Supabase', 'Node.js Printing', 'Arabic RTL'],
   },
   {
-    period: '2024',
-    title: 'Backend Development Intern',
-    org: 'Syrian Geeks',
-    accent: 'accent',
-    Icon: Server,
-    points: [
-      <>
-        Built backend systems from scratch using Node.js and Express.js.
-      </>,
-      <>
-        Delivered a graduation project with full-stack implementation and Swagger API documentation.
-      </>,
-      <>
-        Completed database modeling and system architecture for the graduation project.
-      </>,
-    ],
+    id: 'mytrixa',
+    company: 'Mytrixa',
+    logo: '/assets/companies/mytrixa-logo.jpg',
+    position: 'Full-Stack Developer (Freelance)',
+    period: 'July 2025 – 2026',
+    location: 'Remote',
+    description:
+      'Developed and maintained full-stack web application features and RESTful APIs using React and Node.js across product delivery milestones.',
+    tags: ['React.js', 'Node.js', 'REST APIs', 'Database Modeling'],
   },
   {
-    period: '2023',
-    title: 'Full-Stack Intern',
-    org: 'Almounkez Company',
-    accent: 'rose-gold',
-    Icon: Code2,
-    points: [
-      <>
-        Delivered 3 full-stack projects end-to-end, including full documentation.
-      </>,
-      <>
-        Produced SRS, system design, and API specs for each project.
-      </>,
-      <>
-        Participated in requirement analysis and software design phases.
-      </>,
-    ],
+    id: 'almounkez',
+    company: 'Almounkez Company',
+    logo: '/assets/companies/almounkez-logo.png',
+    position: 'Software Requirements & Full-Stack Projects',
+    period: '2025 – Present',
+    location: 'Engineering Training',
+    description:
+      'Contributed to three full-stack software initiatives, authoring formal Software Requirements Specifications (SRS), system architecture diagrams, and API contracts.',
+    tags: ['SRS Documentation', 'System Design', 'API Specifications'],
   },
   {
-    period: '2023',
-    title: 'Flutter Development Trainee',
-    org: 'OUSOS Syria',
-    accent: 'accent',
-    Icon: Smartphone,
-    points: [
-      <>
-        Built multiple mobile applications as a Flutter development trainee at OUSOS Syria.
-      </>,
-      <>
-        Delivered a final project covering a full course management system in Flutter.
-      </>,
-      <>
-        Completed Flutter trainee projects with a course management system as the capstone deliverable.
-      </>,
-    ],
+    id: 'syriangeeks',
+    company: 'Syrian Geeks',
+    logo: '/assets/companies/syriangeeks-logo.png',
+    position: 'Backend Development Trainee',
+    period: '2024 (3 Months)',
+    location: 'Backend Cohort',
+    description:
+      'Built modular backend services from scratch using Node.js and Express.js with relational database modeling and Swagger API documentation.',
+    tags: ['Node.js & Express', 'REST APIs', 'Swagger / OpenAPI'],
   },
 ]
 
 export default function Journey() {
-  const { fadeUp, staggerFast, viewport, viewportLoose } = useScrollAnimation()
+  const { fadeUp, viewport, viewportLoose } = useScrollAnimation()
 
   return (
     <section
-      id="journey"
+      id="experience"
       className="mx-auto max-w-7xl px-[var(--spacing-container)] py-[var(--spacing-section)]"
-      aria-labelledby="journey-heading"
+      aria-labelledby="experience-heading"
     >
+      <span id="journey" className="sr-only" aria-hidden />
+
       <motion.div
         variants={fadeUp}
         initial="hidden"
@@ -124,57 +90,154 @@ export default function Journey() {
         viewport={viewport}
       >
         <SectionHeading
-          id="journey-heading"
-          icon={Route}
-          label="Journey"
+          id="experience-heading"
+          icon={Briefcase}
+          label="Selected Experience"
           title="Professional Journey"
-          subtitle="Product coordination, Scrum leadership, and full-stack delivery — newest first."
-          align="center"
+          subtitle="Selected milestones in product management, Agile delivery, and full-stack software execution."
+          align="left"
         />
       </motion.div>
 
-      <motion.div
-        className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6"
-        variants={staggerFast}
-        initial="hidden"
-        whileInView="visible"
-        viewport={viewportLoose}
-      >
-        {JOURNEY.map((item) => (
+      <div className="space-y-6">
+        {/* 1. Featured Experience: EdfaPay */}
+        {EXPERIENCES.filter((e) => e.featured).map((item) => (
           <motion.article
-            key={`${item.title}-${item.org}`}
+            key={item.id}
             variants={fadeUp}
-            className={`glass-card flex h-full flex-col rounded-3xl border-t-2 p-6 transition-transform duration-300 hover:-translate-y-1 md:p-7 ${
-              item.accent === 'rose-gold' ? 'border-t-rose-gold/30' : 'border-t-accent/25'
-            }`}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportLoose}
+            className="glass-card relative overflow-hidden rounded-[2rem] border-2 border-accent/40 p-6 sm:p-8 shadow-[0_0_40px_rgba(255,119,169,0.12)]"
           >
-            <p
-              className={`section-label mb-3 ${
-                item.accent === 'rose-gold' ? 'text-rose-gold' : ''
-              }`}
-            >
-              {item.period}
-            </p>
-            <h3 className="font-display mb-1 text-xl font-semibold text-text-primary md:text-[1.35rem]">
-              {item.title}
-            </h3>
-            <p className="mb-5 text-sm font-medium text-accent/90">{item.org}</p>
-            <ul className="mt-auto space-y-3 text-text-muted">
-              {item.points.map((point, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <item.Icon
-                    className={`mt-0.5 size-4 shrink-0 md:size-5 ${
-                      item.accent === 'rose-gold' ? 'text-rose-gold' : 'text-accent'
-                    }`}
-                    aria-hidden
+            <div className="mesh-orb -right-10 -top-10 size-60 bg-accent/20 pointer-events-none" aria-hidden />
+
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-white/10 pb-5 mb-5">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/20 border border-accent/40 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-accent">
+                    <Sparkles className="size-3" /> Featured Milestone
+                  </span>
+                  <span className="text-xs font-medium text-rose-gold flex items-center gap-1">
+                    <Calendar className="size-3.5" /> {item.period}
+                  </span>
+                </div>
+
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-text-primary">
+                  {item.position}
+                </h3>
+
+                <div className="flex flex-wrap items-center gap-x-3 text-sm text-text-secondary">
+                  <span className="font-semibold text-accent">{item.company}</span>
+                  <span className="text-xs text-text-muted flex items-center gap-1">
+                    <MapPin className="size-3 text-accent" /> {item.location}
+                  </span>
+                </div>
+              </div>
+
+              {item.logo && (
+                <div className="flex shrink-0 items-center justify-center rounded-2xl bg-white/95 p-2.5 shadow-md w-32 sm:w-36">
+                  <img
+                    src={item.logo}
+                    alt={`${item.company} logo`}
+                    className="max-h-8 w-auto object-contain"
                   />
-                  <span className="text-sm leading-relaxed md:text-[0.95rem]">{point}</span>
+                </div>
+              )}
+            </div>
+
+            {/* 3 Meaningful Contributions */}
+            <ul className="space-y-2.5 text-sm text-text-muted mb-5">
+              {item.contributions.map((point, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent" />
+                  <span className="leading-relaxed">{point}</span>
                 </li>
               ))}
             </ul>
+
+            {/* Compact Additional Responsibilities Badge */}
+            {item.expandedTag && (
+              <div className="inline-flex items-center gap-2 rounded-xl bg-bg-secondary/80 border border-rose-gold/30 px-3.5 py-2 text-xs font-semibold text-rose-gold">
+                <Zap className="size-3.5 shrink-0" />
+                <span>{item.expandedTag}</span>
+              </div>
+            )}
           </motion.article>
         ))}
-      </motion.div>
+
+        {/* 2. Compact Grid for Other Experiences */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          {EXPERIENCES.filter((e) => !e.featured).map((item) => (
+            <motion.article
+              key={item.id}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportLoose}
+              className="glass-card group flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:border-accent/30 hover:-translate-y-0.5 border border-white/10"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-semibold text-accent">
+                        {item.company}
+                      </span>
+                      {item.badge && (
+                        <span className="rounded-full bg-rose-gold/20 border border-rose-gold/30 px-2 py-0.2 text-[0.65rem] font-bold text-rose-gold">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="font-display text-lg font-bold text-text-primary mt-0.5">
+                      {item.position}
+                    </h3>
+                  </div>
+
+                  {item.logo ? (
+                    <div className="flex shrink-0 items-center justify-center rounded-xl bg-white/95 p-1.5 shadow-sm w-12 h-12 overflow-hidden">
+                      <img
+                        src={item.logo}
+                        alt={`${item.company} logo`}
+                        className="max-h-9 max-w-9 w-auto h-auto object-contain rounded-md"
+                        loading="lazy"
+                        width={36}
+                        height={36}
+                      />
+                    </div>
+                  ) : (
+                    <span className="text-xs text-text-muted shrink-0 flex items-center gap-1">
+                      <Calendar className="size-3 text-accent" /> {item.period}
+                    </span>
+                  )}
+                </div>
+
+                {item.logo && (
+                  <p className="text-xs text-text-muted mb-2 flex items-center gap-1">
+                    <Calendar className="size-3 text-accent" /> {item.period} · {item.location}
+                  </p>
+                )}
+
+                <p className="text-xs sm:text-sm leading-relaxed text-text-muted mb-4">
+                  {item.description}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/5">
+                {item.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md bg-white/5 px-2 py-0.5 text-[0.7rem] font-medium text-text-secondary"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }

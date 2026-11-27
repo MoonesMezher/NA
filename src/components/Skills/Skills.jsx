@@ -1,77 +1,82 @@
-import { Users, Code2, ShoppingBag, MessageSquare, Cpu } from 'lucide-react'
+import {
+  FileText,
+  BarChart3,
+  Users,
+  Code2,
+  Database,
+  Cpu,
+} from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import SectionHeading from '../SectionHeading'
 
-const SKILL_CARDS = [
+const SKILL_CATEGORIES = [
   {
-    title: 'Product & Agile',
-    Icon: Users,
+    id: 'product',
+    title: 'Product & Project Management',
+    icon: Users,
     accent: 'accent',
-    list: [
-      'Scrum',
-      'Sprint Planning',
-      'Backlog Grooming',
+    skills: [
+      'Agile Methodology',
+      'Scrum Framework',
+      'Jira (Sprint & Backlog)',
       'Roadmap Planning',
-      'Stakeholder Reporting',
-      'QA Testing',
-      'User Story Writing',
-      'Cross-functional Team Coordination',
+      'QA & Testing Alignment',
+      'Release Readiness',
     ],
-    type: 'list',
   },
   {
-    title: 'E-Commerce & Marketplaces',
-    Icon: ShoppingBag,
+    id: 'strategy',
+    title: 'Product Strategy & Discovery',
+    icon: FileText,
     accent: 'rose-gold',
-    list: [
-      'Consumer product flows',
-      'Catalog & listing management',
-      'Partner onboarding',
-      'Payment & checkout flows',
-      'MENA markets (KSA, UAE, EG, LB, TN, NG)',
+    skills: [
+      'Product Requirements (PRD)',
+      'User Stories & AC',
+      'Stakeholder Alignment',
+      'Process Mapping',
+      'SRS & Specifications',
     ],
-    type: 'list',
   },
   {
-    title: 'Stack & Systems',
-    Icon: Code2,
+    id: 'data',
+    title: 'Data Analytics',
+    icon: BarChart3,
     accent: 'accent',
-    groups: [
-      {
-        label: 'Frontend',
-        tags: ['React', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Flutter'],
-      },
-      {
-        label: 'Backend',
-        tags: ['Node.js', 'Express.js', 'REST API Design', 'Authentication', 'Swagger'],
-      },
-      {
-        label: 'Data',
-        tags: ['MongoDB', 'SQL', 'Database Modeling', 'System Architecture', 'Python', 'Data Scraping'],
-      },
-      {
-        label: 'Tools',
-        tags: ['Jira', 'Figma', 'Postman', 'Swagger', 'GitHub', 'Bitbucket'],
-      },
+    skills: [
+      'Power BI',
+      'SQL (PostgreSQL)',
+      'Python (Pandas, NumPy)',
+
     ],
-    type: 'groups',
   },
   {
-    title: 'Soft Skills & Languages',
-    Icon: MessageSquare,
+    id: 'software',
+    title: 'Software Engineering',
+    icon: Code2,
     accent: 'rose-gold',
-    list: [
-      'Cross-functional Leadership',
-      'Stakeholder Communication',
-      'Technical-to-Business Translation',
-      'Remote Collaboration',
-      'Attention to Detail',
-      'Adaptability',
-      'Arabic (Native)',
-      'English (Professional)',
+    skills: [
+      'JavaScript (ES6+)',
+      'React.js',
+      'Node.js & Express',
+      'Expo / React Native',
+      'Flutter & Dart',
+      'REST APIs Architecture',
     ],
-    type: 'list',
+  },
+  {
+    id: 'tools',
+    title: 'Databases & Tools',
+    icon: Database,
+    accent: 'accent',
+    skills: [
+      'Supabase',
+      'MongoDB',
+      'Git & GitHub',
+      'Postman',
+      'Swagger / OpenAPI',
+      'Figma',
+    ],
   },
 ]
 
@@ -84,6 +89,8 @@ export default function Skills() {
       className="mx-auto max-w-7xl px-[var(--spacing-container)] py-[var(--spacing-section)]"
       aria-labelledby="skills-heading"
     >
+      <span id="expertise" className="sr-only" aria-hidden />
+
       <motion.div
         variants={fadeUp}
         initial="hidden"
@@ -93,98 +100,50 @@ export default function Skills() {
         <SectionHeading
           id="skills-heading"
           icon={Cpu}
-          label="Skills"
-          title="Capabilities"
-          subtitle="Product coordination, marketplace delivery, and full-stack systems."
-          align="center"
+          label="Skills & Tools"
+          title="Core Capabilities & Ecosystem"
+          subtitle="Selected technologies, platforms, and methodologies applied across digital products and client engagements."
+          align="left"
         />
       </motion.div>
 
       <motion.div
-        className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-5"
+        className="flex flex-wrap justify-center gap-5"
         variants={staggerFast}
         initial="hidden"
         whileInView="visible"
         viewport={viewport}
       >
-        {SKILL_CARDS.map((card) => (
+        {SKILL_CATEGORIES.map((cat) => (
           <motion.article
-            key={card.title}
+            key={cat.id}
             variants={fadeUp}
-            className={`glass-card group relative flex h-full flex-col overflow-hidden rounded-2xl border-t-2 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_36px_rgba(255,119,169,0.1)] md:p-7 ${
-              card.accent === 'rose-gold' ? 'border-t-rose-gold/35' : 'border-t-accent/30'
-            }`}
-          >
-            <div
-              className={`pointer-events-none absolute -right-10 -top-10 size-36 rounded-full opacity-50 blur-3xl transition-opacity duration-300 group-hover:opacity-80 ${
-                card.accent === 'rose-gold' ? 'bg-rose-gold/10' : 'bg-accent/10'
+            className={`glass-card group flex w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.85rem)] flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5 border-t-2 ${cat.accent === 'rose-gold' ? 'border-t-rose-gold/40' : 'border-t-accent/40'
               }`}
-              aria-hidden
-            />
-
-            <div className="relative mb-5 flex items-center gap-3.5">
-              <div
-                className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${
-                  card.accent === 'rose-gold' ? 'bg-rose-gold/15' : 'bg-accent/15'
-                }`}
-              >
-                <card.Icon
-                  className={`size-5 ${
-                    card.accent === 'rose-gold' ? 'text-rose-gold' : 'text-accent'
-                  }`}
-                  aria-hidden
-                />
-              </div>
-              <h3 className="font-display text-xl font-semibold tracking-tight text-text-primary md:text-[1.35rem]">
-                {card.title}
-              </h3>
-            </div>
-
-            <div className="relative flex-1">
-              {card.type === 'list' && (
-                <ul className="grid grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-2">
-                  {card.list.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm leading-snug text-text-muted"
-                    >
-                      <span
-                        className={`mt-1.5 size-1.5 shrink-0 rounded-full ${
-                          card.accent === 'rose-gold' ? 'bg-rose-gold/80' : 'bg-accent/80'
-                        }`}
-                        aria-hidden
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {card.type === 'groups' && (
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-4">
-                  {card.groups.map((group) => (
-                    <div key={group.label} className="min-w-0">
-                      <p
-                        className={`section-label mb-2.5 ${
-                          card.accent === 'rose-gold' ? 'text-rose-gold' : 'text-accent'
-                        }`}
-                      >
-                        {group.label}
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {group.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-md border border-white/5 bg-bg-secondary/50 px-2.5 py-1 text-xs font-medium leading-snug text-text-secondary"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+          >
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <div
+                  className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${cat.accent === 'rose-gold' ? 'bg-rose-gold/15 text-rose-gold' : 'bg-accent/15 text-accent'
+                    }`}
+                >
+                  <cat.icon className="size-5" aria-hidden />
                 </div>
-              )}
+                <h3 className="font-display text-base sm:text-lg font-bold text-text-primary">
+                  {cat.title}
+                </h3>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {cat.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-lg bg-bg-secondary/70 border border-white/5 px-2.5 py-1 text-xs font-medium text-text-secondary transition-colors duration-200 group-hover:border-accent/20"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.article>
         ))}
