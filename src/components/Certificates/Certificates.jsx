@@ -74,19 +74,17 @@ export default function Certificates() {
           <motion.article
             key={cert.id}
             variants={fadeUp}
-            className={`glass-card group flex flex-col justify-between rounded-[2rem] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-0.5 border-t-2 ${
-              cert.accent === 'rose-gold'
-                ? 'border-t-rose-gold/50 hover:border-rose-gold/60'
-                : 'border-t-accent/50 hover:border-accent/60'
-            }`}
+            className={`glass-card group flex flex-col justify-between rounded-[2rem] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-0.5 border-t-2 ${cert.accent === 'rose-gold'
+              ? 'border-t-rose-gold/50 hover:border-rose-gold/60'
+              : 'border-t-accent/50 hover:border-accent/60'
+              }`}
           >
             <div>
               <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4 mb-4">
                 <div className="space-y-1">
                   <span
-                    className={`inline-flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-wider ${
-                      cert.accent === 'rose-gold' ? 'text-rose-gold' : 'text-accent'
-                    }`}
+                    className={`inline-flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-wider ${cert.accent === 'rose-gold' ? 'text-rose-gold' : 'text-accent'
+                      }`}
                   >
                     <BadgeCheck className="size-3.5" aria-hidden />
                     {cert.certificateType}
@@ -151,11 +149,10 @@ export default function Certificates() {
                   download={cert.fileName}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all duration-300 ${
-                    cert.accent === 'rose-gold'
-                      ? 'border-rose-gold/35 bg-rose-gold/10 text-rose-gold hover:bg-rose-gold hover:text-bg-primary'
-                      : 'border-accent/35 bg-accent/10 text-accent hover:bg-accent hover:text-bg-primary'
-                  }`}
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all duration-300 ${cert.accent === 'rose-gold'
+                    ? 'border-rose-gold/35 bg-rose-gold/10 text-rose-gold hover:bg-rose-gold hover:text-bg-primary'
+                    : 'border-accent/35 bg-accent/10 text-accent hover:bg-accent hover:text-bg-primary'
+                    }`}
                 >
                   <Download className="size-3.5" aria-hidden />
                   <span>Download Certificate</span>
@@ -165,6 +162,24 @@ export default function Certificates() {
           </motion.article>
         ))}
       </motion.div>
+
+      <motion.article
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
+        className="glass-card mt-5 rounded-2xl px-6 py-4 sm:px-7 sm:py-5"
+      >
+        <h3 className="font-display text-base sm:text-lg font-bold text-text-primary">
+          Competitive Programming – ICPC
+        </h3>
+        <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-text-muted">
+          Participated in the 2024 Syrian University Programming Competition as part of the Syrian Virtual University team.
+        </p>
+        <p className="mt-2 text-xs italic text-text-secondary">
+          Algorithmic thinking · Analytical problem-solving · Team collaboration
+        </p>
+      </motion.article>
     </section>
   )
 }

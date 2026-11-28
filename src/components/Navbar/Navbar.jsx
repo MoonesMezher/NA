@@ -10,7 +10,6 @@ const NAV_LINKS = [
   { href: '#methodology', label: 'Methodology' },
   { href: '#projects', label: 'Projects' },
   { href: '#skills', label: 'Skills' },
-  { href: '#achievements', label: 'Achievements' },
   { href: '#certificates', label: 'Certificates' },
   { href: '#contact', label: 'Contact' },
 ]

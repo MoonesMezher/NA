@@ -45,7 +45,6 @@ export default function Footer() {
           <a href="#methodology" className="hover:text-accent transition-colors whitespace-nowrap">Methodology</a>
           <a href="#projects" className="hover:text-accent transition-colors whitespace-nowrap">Projects</a>
           <a href="#skills" className="hover:text-accent transition-colors whitespace-nowrap">Skills</a>
-          <a href="#achievements" className="hover:text-accent transition-colors whitespace-nowrap">Achievements</a>
           <a href="#certificates" className="hover:text-accent transition-colors whitespace-nowrap">Certificates</a>
           <a href="#contact" className="hover:text-accent transition-colors whitespace-nowrap">Contact</a>
         </nav>

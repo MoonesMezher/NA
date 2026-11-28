@@ -5,7 +5,6 @@ import Journey from './components/Journey/Journey'
 import Methodology from './components/Methodology/Methodology'
 import Projects from './components/Projects/Projects'
 import Skills from './components/Skills/Skills'
-import Achievements from './components/Achievements/Achievements'
 import Certificates from './components/Certificates/Certificates'
 import Contact from './components/Contact/Contact'
 import Footer from './components/Footer/Footer'
@@ -34,7 +33,6 @@ export default function App() {
         <Methodology />
         <Projects />
         <Skills />
-        <Achievements />
         <Certificates />
         <Contact />
       </main>
